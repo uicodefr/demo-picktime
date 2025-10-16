@@ -1,0 +1,79 @@
+.makeTitle {
+  font-size: 2rem;
+  font-weight: var(--bulma-weight-extrabold);
+  line-height: 1.125;
+  word-break: break-word;
+}
+
+.hrTitle {
+  background-color: var(--bulma-primary);
+  width: 4rem;
+  height: 0.3rem;
+  border-radius: 999999px;
+}
+
+.generalForm {
+  margin-bottom: 10px;
+}
+
+.formSeparator {
+  width: 60%;
+  margin: auto;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.datesForm {
+  margin: 0 20px;
+}
+
+.addDateForm {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.listDateForm {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+  border-style: dashed;
+  border-color: var(--bulma-border);
+  border-width: 1px 0;
+  padding: 10px 0;
+}
+
+.dateUnit {
+  position: relative;
+  padding: 8px 12px;
+  margin: 0 10px;
+  border-radius: 5px;
+  text-align: center;
+  background-color: antiquewhite;
+}
+
+.dateUnitLabel {
+  font-size: 1.1em;
+}
+
+.dateUnitBtn {
+  display: block;
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--bulma-border);
+  border-radius: 100%;
+  padding: 0;
+  top: -10px;
+  right: -10px;
+}
+
+.dateUnitBtnIcon {
+}
+
+.buttonForm {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}

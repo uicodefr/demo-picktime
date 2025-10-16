@@ -1,0 +1,15 @@
+.title {
+  margin-left: 20px;
+  margin-bottom: 24px;
+  font-size: 22px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.navigation {
+  min-width: 40%;
+  li a {
+    padding: inherit 10px;
+  }
+}
