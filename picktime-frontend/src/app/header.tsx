@@ -1,15 +1,13 @@
 import styles from './header.module.scss';
 import MenuItemLink from '@/ui/header/menu-item-link';
-import { House, CalendarPlus, BadgeInfo, CalendarFold } from 'lucide-react';
+import { House, CalendarPlus, BadgeInfo } from 'lucide-react';
 import ThemeSelector from '@/ui/header/theme-selector';
+import TitleHeader from '@/ui/header/title-header';
 
 export default function Header() {
   return (
     <div className="is-flex is-flex-direction-row is-justify-content-space-between">
-      <div className={`is-flex-grow-1 ${styles.title}`}>
-        <CalendarFold />
-        <strong className="ml-2">Picktime</strong>
-      </div>
+      <TitleHeader />
       <div className={`tabs is-medium is-centered ${styles.navigation}`}>
         <ul>
           <MenuItemLink href="/">

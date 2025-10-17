@@ -18,9 +18,7 @@ export default function ThemeSelector() {
   }, [isInitDetect, isLight]);
 
   const darkClassname = useMemo(() => {
-    return isInitDetect && !isLight
-      ? 'button is-primary is-selected'
-      : 'button';
+    return isInitDetect && !isLight ? 'button is-primary is-selected' : 'button';
   }, [isInitDetect, isLight]);
 
   function selectLight() {

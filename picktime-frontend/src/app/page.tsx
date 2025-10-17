@@ -18,22 +18,16 @@ export default function Home() {
         <div className="columns">
           <div className="column is-one-third">
             <p>
-              Date polls allow you to collaboratively determine the date and
-              time of a meeting that works for everyone.
+              Date polls allow you to collaboratively determine the date and time of a meeting that works for everyone.
             </p>
 
             <div className={styles.cardContainer}>
               <div className="card">
                 <div className="card-content">
-                  <p className="subtitle">
-                    Start here for creating a new poll 👇
-                  </p>
+                  <p className="subtitle">Start here for creating a new poll 👇</p>
                 </div>
                 <footer className="card-footer">
-                  <Link
-                    className="card-footer-item button is-success"
-                    href="/make"
-                  >
+                  <Link className="card-footer-item button is-success" href="/make">
                     <CalendarPlus className="mr-2" /> Create
                   </Link>
                 </footer>
@@ -44,12 +38,7 @@ export default function Home() {
           <div className="column">
             <div className={styles.imageScreenshotContainer}>
               {process.env.USE_NEXT_IMAGE ? (
-                <Image
-                  alt="Screenshot of the view poll"
-                  src="/screenshot.png"
-                  layout="fill"
-                  objectFit="contain"
-                />
+                <Image alt="Screenshot of the view poll" src="/screenshot.png" layout="fill" objectFit="contain" />
               ) : (
                 <img
                   className={styles.imageScreenshot}

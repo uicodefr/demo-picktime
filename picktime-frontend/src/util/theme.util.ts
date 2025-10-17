@@ -12,10 +12,7 @@ class ThemeUtil {
       if (localStorage.getItem('theme') === 'dark') {
         isThemeLight = false;
       }
-    } else if (
-      window.matchMedia &&
-      window.matchMedia('(prefers-color-scheme: dark)').matches
-    ) {
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
       // default value in 'matchMedia'
       isThemeLight = false;
     }

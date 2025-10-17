@@ -19,22 +19,14 @@ type GeneralPollFormProps = {
   readonly onFormChange: (formData: GeneralFormData) => void;
 };
 
-export default function GeneralPollForm({
-  submitted,
-  editMode,
-  onFormChange,
-}: GeneralPollFormProps) {
+export default function GeneralPollForm({ submitted, editMode, onFormChange }: GeneralPollFormProps) {
   const [formData, setFormData] = useState(new GeneralFormData());
 
   const wasValidatedClassname = useMemo(() => {
     return submitted ? 'was-validated' : '';
   }, [submitted]);
 
-  function onChangeInputForm(
-    event:
-      | React.ChangeEvent<HTMLInputElement>
-      | React.ChangeEvent<HTMLTextAreaElement>
-  ) {
+  function onChangeInputForm(event: React.ChangeEvent<HTMLInputElement> | React.ChangeEvent<HTMLTextAreaElement>) {
     const newFormData = {
       ...formData,
       [event.target.name]: event.target.value,
@@ -42,8 +34,7 @@ export default function GeneralPollForm({
     };
 
     if (event.target.name === 'email') {
-      newFormData.emailIsValid =
-        event.target.validity.valid || event.target.validity.valueMissing;
+      newFormData.emailIsValid = event.target.validity.valid || event.target.validity.valueMissing;
     }
     setFormData(newFormData);
     onFormChange(newFormData);

@@ -1,6 +1,5 @@
 .title {
   margin-left: 20px;
-  margin-bottom: 24px;
   font-size: 22px;
   display: flex;
   flex-direction: row;
@@ -9,6 +8,7 @@
 
 .navigation {
   min-width: 40%;
+  margin-bottom: 1rem !important;
   li a {
     padding: inherit 10px;
   }

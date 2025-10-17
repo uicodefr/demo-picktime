@@ -9,28 +9,27 @@
   background-color: var(--bulma-primary);
   width: 4rem;
   height: 0.3rem;
+  margin: 1rem 0;
   border-radius: 999999px;
 }
 
 .generalForm {
-  margin-bottom: 10px;
-}
-
-.formSeparator {
-  width: 60%;
-  margin: auto;
-  margin-top: 1.5rem;
-  margin-bottom: 1rem;
+  padding: 15px 20px;
+  background-color: var(--bulma-body-background-color);
+  border: 1px solid var(--bulma-border);
 }
 
 .datesForm {
-  margin: 0 20px;
+  margin-top: 1rem;
+  padding: 15px 20px;
+  background-color: var(--bulma-body-background-color);
+  border: 1px solid var(--bulma-border);
 }
 
 .addDateForm {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
+  max-width: 800px;
+  margin: auto;
+  padding-bottom: 10px;
 }
 
 .listDateForm {
@@ -47,10 +46,18 @@
 .dateUnit {
   position: relative;
   padding: 8px 12px;
-  margin: 0 10px;
+  margin: 10px;
   border-radius: 5px;
   text-align: center;
-  background-color: antiquewhite;
+  background-color: var(--my-color-note-primary);
+  color: var(--my-color-note-text);
+  border: 1px solid var(--bulma-border);
+}
+
+.dateUnit.selected {
+  border-color: var(--bulma-warning);
+  border-width: 2px;
+  margin: 9px;
 }
 
 .dateUnitLabel {
@@ -67,9 +74,13 @@
   padding: 0;
   top: -10px;
   right: -10px;
+  opacity: 0.6;
+  transition: opacity ease 200ms;
 }
 
-.dateUnitBtnIcon {
+.dateUnit:hover .dateUnitBtn,
+.dateUnitBtn:hover {
+  opacity: 1;
 }
 
 .buttonForm {
