@@ -1,16 +1,42 @@
 @use '@/../node_modules/bulma/bulma.scss';
 
+// # Variables #
+
 :root {
-  --my-color-background-secondary: #f8f8f9;
-  --my-color-background-secondary-darkv: #101215; /* darken than #14161a */
+  --my-color-background-secondary-light: #f8f8f9;
+  --my-color-background-secondary-dark: #101215; /* darken than #14161a */
 
   --my-color-note-primary: #f7e49c;
   --my-color-note-text: #404654;
 }
 
-html[data-theme='dark'] {
-  --my-color-background-secondary: var(--my-color-background-secondary-darkv);
+// Dark
+
+html[data-theme='dark'],
+.theme-dark {
+  --my-color-background-secondary: var(--my-color-background-secondary-dark);
 }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --my-color-background-secondary: var(--my-color-background-secondary-dark);
+  }
+}
+
+// Light
+
+html[data-theme='light'],
+.theme-light {
+  --my-color-background-secondary: var(--my-color-background-secondary-light);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --my-color-background-secondary: var(--my-color-background-secondary-light);
+  }
+}
+
+// # Body, mainContent, general #
 
 html,
 body {
@@ -31,7 +57,7 @@ body {
   background-color: var(--my-color-background-secondary);
 }
 
-// Form and Form Validation
+// # Form and Form Validation #
 
 .field.has-help {
   margin-bottom: 0;

@@ -1,0 +1,20 @@
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module';
+import { ConsoleLogger, Logger } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+
+async function bootstrap() {
+    const app = await NestFactory.create(AppModule, {
+        logger: new ConsoleLogger({
+            prefix: 'picktime-backend',
+        }),
+    });
+
+    const configService = app.get(ConfigService);
+    const port = configService.get<number>('http.port') ?? 3000;
+    const logger = new Logger('Main');
+
+    logger.log(`App listening on port: ${port}`);
+    await app.listen(port);
+}
+bootstrap();

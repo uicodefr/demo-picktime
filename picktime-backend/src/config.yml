@@ -1,0 +1,15 @@
+app:
+  name: PicktimeBackend
+  version: 0.5
+
+http:
+  host: 'localhost'
+  port: 8080
+
+db:
+  postgres:
+    host: 'localhost'
+    port: 5432
+    username: 'picktime_admin'
+    password: 'picktimepass'
+    database: 'picktime_db'

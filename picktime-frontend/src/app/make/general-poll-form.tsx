@@ -30,11 +30,11 @@ export default function GeneralPollForm({ submitted, editMode, onFormChange }: G
     const newFormData = {
       ...formData,
       [event.target.name]: event.target.value,
-      formIsValid: event.target.form?.checkValidity() || false,
+      formIsValid: event.target.form?.checkValidity() ?? false,
     };
 
     if (event.target.name === 'email') {
-      newFormData.emailIsValid = event.target.validity.valid || event.target.validity.valueMissing;
+      newFormData.emailIsValid = event.target.validity.valid ?? event.target.validity.valueMissing;
     }
     setFormData(newFormData);
     onFormChange(newFormData);
