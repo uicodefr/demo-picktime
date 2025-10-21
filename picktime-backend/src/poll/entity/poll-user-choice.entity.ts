@@ -2,8 +2,8 @@ import { Column, Entity, Index, JoinColumn, ManyToOne, PrimaryColumn } from 'typ
 import { PollDateEntity } from './poll-date.entity';
 import { PollUserEntity } from './poll-user.entity';
 
-@Entity({ name: 'poll_date_choice' })
-export class PollDateChoiceEntity {
+@Entity({ name: 'poll_user_choice' })
+export class PollUserChoiceEntity {
     @PrimaryColumn({ name: 'poll_date_id' })
     pollDateId: number;
 
@@ -15,11 +15,17 @@ export class PollDateChoiceEntity {
     @Index()
     pollDate: PollDateEntity;
 
-    @ManyToOne(() => PollUserEntity, (user) => user.choices, { nullable: false })
+    @ManyToOne(() => PollUserEntity, (user) => user.choices, { nullable: false, lazy: true })
     @JoinColumn({ name: 'poll_user_id' })
     @Index()
-    user: PollUserEntity;
+    user: Promise<PollUserEntity>;
 
     @Column({ name: 'toto', nullable: false })
-    value: number;
+    choice: number;
+
+    constructor(data?: Partial<PollUserChoiceEntity>) {
+        if (data) {
+            Object.assign(this, data);
+        }
+    }
 }

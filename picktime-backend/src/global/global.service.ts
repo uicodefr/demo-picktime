@@ -19,7 +19,7 @@ export class GlobalService {
         private readonly configService: ConfigService,
     ) {}
 
-    public async getStatus(): Promise<GlobalStatusDto> {
+    async getStatus(): Promise<GlobalStatusDto> {
         const currentDate = new Date();
         const parameterStatus = await this.parameterRepository.findOneBy({ name: this.GENERAL_STATUS_PARAM });
 
@@ -32,13 +32,13 @@ export class GlobalService {
         };
     }
 
-    public getParameterValue(parameterName: string): Promise<string | null> {
+    getParameterValue(parameterName: string): Promise<string | null> {
         return this.parameterRepository
             .findOneBy({ name: parameterName })
             .then((parameter) => parameter?.value ?? null);
     }
 
-    public getParametersForClient(): Promise<ParameterDto[]> {
+    getParametersForClient(): Promise<ParameterDto[]> {
         return this.parameterRepository.findBy({ isClientView: true }).then((parameterArray) => {
             return parameterArray.map((parameter) => {
                 return { name: parameter.name, value: parameter.value };

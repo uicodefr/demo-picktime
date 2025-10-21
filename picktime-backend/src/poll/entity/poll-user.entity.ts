@@ -11,14 +11,14 @@ import {
     VersionColumn,
 } from 'typeorm';
 import { PollEventEntity } from './poll-event.entity';
-import { PollDateChoiceEntity } from './poll-date-choice.entity';
+import { PollUserChoiceEntity } from './poll-user-choice.entity';
 
 @Entity({ name: 'poll_user' })
 export class PollUserEntity {
     @PrimaryGeneratedColumn({ name: 'id' })
     id: number;
 
-    @Column({ name: 'username', nullable: false, length: 40 })
+    @Column({ name: 'username', nullable: false, length: 50 })
     username: string;
 
     @VersionColumn()
@@ -35,6 +35,12 @@ export class PollUserEntity {
     @Index()
     event: PollEventEntity;
 
-    @OneToMany(() => PollDateChoiceEntity, (choice) => choice.user, { lazy: true })
-    choices: Promise<PollDateChoiceEntity[]>;
+    @OneToMany(() => PollUserChoiceEntity, (choice) => choice.user, { eager: true, cascade: true })
+    choices: PollUserChoiceEntity[];
+
+    constructor(data?: Partial<PollUserEntity>) {
+        if (data) {
+            Object.assign(this, data);
+        }
+    }
 }

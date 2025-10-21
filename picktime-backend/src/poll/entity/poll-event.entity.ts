@@ -1,4 +1,6 @@
 import {
+    BeforeInsert,
+    BeforeUpdate,
     Column,
     CreateDateColumn,
     Entity,
@@ -21,17 +23,17 @@ export class PollEventEntity {
     @Column({ name: 'admin_key', nullable: false, length: '30' })
     adminKey: string;
 
-    @Column({ name: 'title', nullable: false })
+    @Column({ name: 'title', nullable: false, length: '100' })
     title: string;
 
-    @Column({ name: 'description', nullable: false })
-    description: string;
+    @Column({ name: 'description', type: 'varchar', nullable: true, length: '1000' })
+    description: string | null;
 
-    @Column({ name: 'creator_email', nullable: false })
+    @Column({ name: 'creator_email', nullable: false, length: '100' })
     creatorEmail: string;
 
-    @Column({ name: 'creator_name', nullable: false })
-    creatorName: string;
+    @Column({ name: 'creator_name', type: 'varchar', nullable: true, length: '100' })
+    creatorName: string | null;
 
     @VersionColumn()
     version: number;
@@ -45,6 +47,23 @@ export class PollEventEntity {
     @OneToMany(() => PollUserEntity, (user) => user.event, { eager: true })
     users: PollUserEntity[];
 
-    @OneToMany(() => PollDateEntity, (date) => date.event, { eager: true })
+    @OneToMany(() => PollDateEntity, (date) => date.event, { eager: true, cascade: true })
     pollDates: PollDateEntity[];
+
+    constructor(data?: Partial<PollEventEntity>) {
+        if (data) {
+            Object.assign(this, data);
+        }
+    }
+
+    @BeforeInsert()
+    @BeforeUpdate()
+    replaceEmptyStringAsNull() {
+        if (this.description === '') {
+            this.description = null;
+        }
+        if (this.creatorName === '') {
+            this.creatorName = null;
+        }
+    }
 }

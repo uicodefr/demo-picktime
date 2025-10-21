@@ -1,20 +1,22 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { PollController } from './poll.controller';
-import { PollService } from './poll.service';
+import { PollEventService } from './poll-event.service';
 import { PollEventEntity } from './entity/poll-event.entity';
 import { PollDateEntity } from './entity/poll-date.entity';
 import { PollUserEntity } from './entity/poll-user.entity';
-import { PollDateChoiceEntity } from './entity/poll-date-choice.entity';
+import { PollUserChoiceEntity } from './entity/poll-user-choice.entity';
+import { PollEventRepository } from './repository/poll-event.repository';
+import { PollUserService } from './poll-user.service';
 
-Module({
+@Module({
     imports: [
         TypeOrmModule.forFeature([PollEventEntity]),
         TypeOrmModule.forFeature([PollDateEntity]),
         TypeOrmModule.forFeature([PollUserEntity]),
-        TypeOrmModule.forFeature([PollDateChoiceEntity]),
+        TypeOrmModule.forFeature([PollUserChoiceEntity]),
     ],
     controllers: [PollController],
-    providers: [PollService],
-});
+    providers: [PollEventRepository, PollEventService, PollUserService],
+})
 export class PollModule {}

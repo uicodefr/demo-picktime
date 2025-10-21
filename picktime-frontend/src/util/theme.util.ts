@@ -1,5 +1,5 @@
 class ThemeUtil {
-  public detectIsThemeLight(): boolean {
+  detectIsThemeLight(): boolean {
     if (typeof window === 'undefined') {
       return true;
     }
@@ -25,7 +25,7 @@ class ThemeUtil {
     return isThemeLight;
   }
 
-  public saveIsThemeLight(isThemeLight: boolean) {
+  saveIsThemeLight(isThemeLight: boolean) {
     const themeValue = isThemeLight ? 'light' : 'dark';
 
     document.documentElement.setAttribute('data-theme', themeValue);

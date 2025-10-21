@@ -1,13 +1,39 @@
+import { PollEventEntity } from '../entity/poll-event.entity';
+import { PollDateDto, PollDateDtoConverter } from './poll-date.dto';
+import { PollUserDto, PollUserDtoConverter } from './poll-user.dto';
+
 export class PollEventDto {
-    id: string;
-    adminKey: string;
+    key: string;
 
     title: string;
-    description: string;
+    description: string | null;
     creatorEmail: string;
-    creatorName: string;
+    creatorName: string | null;
 
-    version: number;
     createdAt: Date;
     updatedAt: Date;
+
+    users: PollUserDto[];
+    pollDates: PollDateDto[];
+}
+
+export class PollEventDtoConverter {
+    private constructor() {}
+
+    static mapFull(eventEntity: PollEventEntity): PollEventDto {
+        return {
+            key: eventEntity.key,
+
+            title: eventEntity.title,
+            description: eventEntity.description,
+            creatorEmail: eventEntity.creatorEmail,
+            creatorName: eventEntity.creatorName,
+
+            createdAt: eventEntity.createdAt,
+            updatedAt: eventEntity.updatedAt,
+
+            users: eventEntity.users.map(PollUserDtoConverter.map),
+            pollDates: eventEntity.pollDates.map(PollDateDtoConverter.map),
+        };
+    }
 }

@@ -66,6 +66,8 @@ export default function GeneralPollForm({ submitted, editMode, onFormChange }: G
                 className="input"
                 type="text"
                 required={true}
+                minLength={1}
+                maxLength={100}
                 placeholder="What's the occassion?"
                 name="title"
                 value={formData.title}
@@ -82,6 +84,7 @@ export default function GeneralPollForm({ submitted, editMode, onFormChange }: G
               <textarea
                 id="pollDescriptionForm"
                 className="input"
+                maxLength={1000}
                 placeholder="You can add here others details"
                 name="description"
                 value={formData.description}
@@ -100,6 +103,7 @@ export default function GeneralPollForm({ submitted, editMode, onFormChange }: G
                 id="yourEmailForm"
                 disabled={editMode}
                 required={true}
+                maxLength={100}
                 className="input"
                 type="email"
                 pattern="\S+@\S+\.\S+"
@@ -123,6 +127,7 @@ export default function GeneralPollForm({ submitted, editMode, onFormChange }: G
                 id="yourNameForm"
                 className="input"
                 type="text"
+                maxLength={100}
                 placeholder="Your name to inform others users"
                 name="username"
                 value={formData.username}

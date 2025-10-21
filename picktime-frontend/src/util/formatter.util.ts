@@ -1,5 +1,5 @@
 class FormatterUtil {
-  public formatDate(dateStr: string): string {
+  formatDate(dateStr: string): string {
     return new Date(dateStr).toLocaleDateString();
   }
 }

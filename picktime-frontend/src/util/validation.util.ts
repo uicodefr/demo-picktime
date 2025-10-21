@@ -1,5 +1,5 @@
 class ValidationUtil {
-  public emailIsValid(email: string) {
+  emailIsValid(email: string) {
     return /\S+@\S+\.\S+/.test(email);
   }
 }

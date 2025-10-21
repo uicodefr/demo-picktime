@@ -3,7 +3,6 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import configuration from './config/configuration';
 import { AppController } from './app.controller';
-import { AppService } from './app.service';
 import { GlobalModule } from './global/global.module';
 import { PollModule } from './poll/poll.module';
 
@@ -33,6 +32,6 @@ const ormConfigModule = TypeOrmModule.forRootAsync({
         PollModule,
     ],
     controllers: [AppController],
-    providers: [AppService],
+    providers: [],
 })
 export class AppModule {}

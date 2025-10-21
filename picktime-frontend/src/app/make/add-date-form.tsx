@@ -104,7 +104,7 @@ export default function AddDateForm({
               id="periodForm"
               className="input"
               type="text"
-              maxLength={25}
+              maxLength={30}
               placeholder="8h, 8h-10h, evening"
               name="period"
               value={formData.period}

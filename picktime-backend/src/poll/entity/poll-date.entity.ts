@@ -1,4 +1,6 @@
 import {
+    BeforeInsert,
+    BeforeUpdate,
     Column,
     CreateDateColumn,
     Entity,
@@ -9,18 +11,20 @@ import {
     PrimaryGeneratedColumn,
 } from 'typeorm';
 import { PollEventEntity } from './poll-event.entity';
-import { PollDateChoiceEntity } from './poll-date-choice.entity';
+import { PollUserChoiceEntity } from './poll-user-choice.entity';
+import { Transform } from 'class-transformer';
 
 @Entity({ name: 'poll_date' })
 export class PollDateEntity {
     @PrimaryGeneratedColumn({ name: 'id' })
     id: number;
 
-    @Column({ name: 'date', nullable: false, length: 10 })
+    @Column({ name: 'date', type: 'date', nullable: false })
+    @Transform(({ value }) => value as string, { toClassOnly: true })
     date: string;
 
-    @Column({ name: 'period', nullable: true, length: 25 })
-    period: string;
+    @Column({ name: 'period', type: 'varchar', nullable: true, length: 30 })
+    period: string | null;
 
     @CreateDateColumn({ name: 'created_at' })
     createdAt: Date;
@@ -30,6 +34,20 @@ export class PollDateEntity {
     @Index()
     event: PollEventEntity;
 
-    @OneToMany(() => PollDateChoiceEntity, (choice) => choice.pollDate, { eager: true })
-    choices: PollDateChoiceEntity[];
+    @OneToMany(() => PollUserChoiceEntity, (choice) => choice.pollDate)
+    choices: Promise<PollUserChoiceEntity[]>;
+
+    constructor(data?: Partial<PollDateEntity>) {
+        if (data) {
+            Object.assign(this, data);
+        }
+    }
+
+    @BeforeInsert()
+    @BeforeUpdate()
+    replaceEmptyStringAsNull() {
+        if (this.period === '') {
+            this.period = null;
+        }
+    }
 }

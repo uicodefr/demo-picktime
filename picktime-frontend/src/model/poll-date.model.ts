@@ -1,9 +1,9 @@
 export class PollDateModel {
-  public readonly id: number | null;
-  public date: string;
-  public period: string;
+  readonly id: number | null;
+  date: string;
+  period: string;
 
-  public keyIndex = 0;
+  keyIndex = 0;
 
   private constructor(id: number | null, date: string, period: string) {
     this.id = id;
@@ -11,19 +11,15 @@ export class PollDateModel {
     this.period = period;
   }
 
-  public static make(date: string, period: string): PollDateModel {
+  static make(date: string, period: string): PollDateModel {
     return new PollDateModel(null, date, period);
   }
 
-  public static pushSorted(
-    pollDateList: PollDateModel[],
-    pollDateToAdd: PollDateModel
-  ) {
+  static pushSorted(pollDateList: PollDateModel[], pollDateToAdd: PollDateModel) {
     let validSort = false;
     let index = pollDateList.length - 1;
     while (index >= 0 && !validSort) {
-      validSort =
-        pollDateList[index].date.localeCompare(pollDateToAdd.date) > 0;
+      validSort = pollDateList[index].date.localeCompare(pollDateToAdd.date) > 0;
       if (!validSort) {
         index--;
       }

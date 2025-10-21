@@ -1,0 +1,25 @@
+meta {
+  name: Update Poll Event
+  type: http
+  seq: 6
+}
+
+post {
+  url: http://localhost:8080/polls/events
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "title": "Poll Title",
+    "description": "",
+    "creatorEmail": "creator@email.fr",
+    "pollDates": [{"date":"2025-10-23"}]
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

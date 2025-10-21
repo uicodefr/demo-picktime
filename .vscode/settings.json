@@ -1,4 +1,6 @@
 {
     "vitest.enable": true,
-    "vitest.commandLine": "npm run test --prefix ./picktime-frontend"
+    "vitest.commandLine": "npm run test --prefix ./picktime-frontend",
+    "jest.enable": true,
+    "jest.rootPath": "./picktime-backend"
 }
