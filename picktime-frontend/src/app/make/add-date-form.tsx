@@ -3,8 +3,8 @@
 import styles from './page.module.scss';
 import { useEffect, useMemo, useState } from 'react';
 import { Pen, Plus, X } from 'lucide-react';
-import { PollDateModel } from '@/model/poll-date.model';
 import { AnimatePresence, motion } from 'motion/react';
+import { PollDateEditModel } from '@/model/poll-event/poll-date.model';
 
 class DateFormData {
   date = '';
@@ -12,9 +12,9 @@ class DateFormData {
 }
 
 type AddDateFormPropsType = {
-  readonly pollDateToUpdate: PollDateModel | null;
-  readonly onAddPollDate: (newPollDate: PollDateModel) => void;
-  readonly onUpdatePollDate: (pollDate: PollDateModel) => void;
+  readonly pollDateToUpdate: PollDateEditModel | null;
+  readonly onAddPollDate: (newPollDate: PollDateEditModel) => void;
+  readonly onUpdatePollDate: (pollDate: PollDateEditModel) => void;
   readonly onCancelUpdate: () => void;
 };
 
@@ -37,7 +37,7 @@ export default function AddDateForm({
     if (pollDateToUpdate) {
       setFormData({
         date: pollDateToUpdate.date,
-        period: pollDateToUpdate.period,
+        period: pollDateToUpdate.period ?? '',
       });
     } else {
       setFormData(new DateFormData());
@@ -54,7 +54,7 @@ export default function AddDateForm({
       return;
     }
 
-    const pollDate = PollDateModel.make(formData.date, formData.period);
+    const pollDate = new PollDateEditModel({ date: formData.date, period: formData.period });
     onAddPollDate(pollDate);
     setFormData(new DateFormData());
     setSubmitted(false);
@@ -62,7 +62,7 @@ export default function AddDateForm({
 
   function OnClickUpdate() {
     if (pollDateToUpdate) {
-      onUpdatePollDate({ ...pollDateToUpdate, period: formData.period });
+      onUpdatePollDate(new PollDateEditModel({ ...pollDateToUpdate, period: formData.period }));
       setSubmitted(false);
     } else {
       onCancelUpdate();

@@ -36,18 +36,18 @@ export default function Home() {
           </div>
 
           <div className="column">
-            <div className={styles.imageScreenshotContainer}>
-              {process.env.USE_NEXT_IMAGE ? (
-                <Image alt="Screenshot of the view poll" src="/screenshot.png" layout="fill" objectFit="contain" />
-              ) : (
-                <img
-                  className={styles.imageScreenshot}
-                  alt="Screenshot of the view poll"
-                  src="/screenshot.png"
-                  loading="lazy"
-                />
-              )}
-            </div>
+            {process.env.USE_NEXT_IMAGE === 'true' ? (
+              <div className={styles.imageScreenshotContainer}>
+                <Image alt="Screenshot of the view poll (1)" src="/screenshot.png" layout="fill" objectFit="contain" />
+              </div>
+            ) : (
+              <img
+                className={styles.imageScreenshot}
+                alt="Screenshot of the view poll (2)"
+                src="/screenshot.png"
+                loading="lazy"
+              />
+            )}
           </div>
         </div>
       </div>

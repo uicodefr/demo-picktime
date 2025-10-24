@@ -5,7 +5,7 @@ import { EventCheckStatusDto } from './dto/event-check-status.dto';
 import { PollEventCreatedDto, PollEventSaveDto } from './dto/poll-event-save.dto';
 
 @Controller('polls')
-export class PollController {
+export class PollEventController {
     constructor(private readonly pollService: PollEventService) {}
 
     @Get('events/:key')

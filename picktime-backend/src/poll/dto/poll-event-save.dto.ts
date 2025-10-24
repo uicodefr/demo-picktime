@@ -30,11 +30,11 @@ export class PollEventSaveDto {
     @ArrayNotEmpty()
     @ArrayMaxSize(60)
     @ValidateNested({ each: true })
-    @Type(() => PollDateCreationDto)
-    pollDates: PollDateCreationDto[];
+    @Type(() => PollDateSaveDto)
+    pollDates: PollDateSaveDto[];
 }
 
-export class PollDateCreationDto {
+export class PollDateSaveDto {
     @IsOptional()
     id: number | null;
 

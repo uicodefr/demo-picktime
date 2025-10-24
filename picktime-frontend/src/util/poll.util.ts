@@ -1,21 +1,7 @@
-export class PollDateModel {
-  readonly id: number | null;
-  date: string;
-  period: string;
+import { PollDateSaveModel } from '@/model/poll-event/poll-event-save.model';
 
-  keyIndex = 0;
-
-  private constructor(id: number | null, date: string, period: string) {
-    this.id = id;
-    this.date = date;
-    this.period = period;
-  }
-
-  static make(date: string, period: string): PollDateModel {
-    return new PollDateModel(null, date, period);
-  }
-
-  static pushSorted(pollDateList: PollDateModel[], pollDateToAdd: PollDateModel) {
+class PollUtil {
+  pushDateSorted(pollDateList: PollDateSaveModel[], pollDateToAdd: PollDateSaveModel) {
     let validSort = false;
     let index = pollDateList.length - 1;
     while (index >= 0 && !validSort) {
@@ -36,3 +22,5 @@ export class PollDateModel {
     });
   }
 }
+
+export const pollUtil = new PollUtil();

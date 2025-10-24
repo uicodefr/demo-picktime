@@ -1,4 +1,5 @@
 'use client';
+
 import styles from '@/app/header.module.scss';
 import { CalendarFold } from 'lucide-react';
 import { motion } from 'motion/react';
