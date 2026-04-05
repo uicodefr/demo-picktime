@@ -25,4 +25,4 @@ async function bootstrap() {
     logger.log(`App listening on port: ${port}`);
     await app.listen(port);
 }
-bootstrap();
+void bootstrap();

@@ -16,27 +16,27 @@ import { PollUserChoiceEntity } from './poll-user-choice.entity';
 @Entity({ name: 'poll_user' })
 export class PollUserEntity {
     @PrimaryGeneratedColumn({ name: 'id' })
-    id: number;
+    id!: number;
 
     @Column({ name: 'username', nullable: false, length: 50 })
-    username: string;
+    username!: string;
 
     @VersionColumn()
-    version: number;
+    version!: number;
 
     @CreateDateColumn({ name: 'created_at' })
-    createdAt: Date;
+    createdAt!: Date;
 
     @UpdateDateColumn({ name: 'updated_at' })
-    updatedAt: Date;
+    updatedAt!: Date;
 
     @ManyToOne(() => PollEventEntity, (event) => event.users, { nullable: false })
     @JoinColumn({ name: 'event_id' })
     @Index()
-    event: PollEventEntity;
+    event!: PollEventEntity;
 
     @OneToMany(() => PollUserChoiceEntity, (choice) => choice.user, { eager: true, cascade: true })
-    choices: PollUserChoiceEntity[];
+    choices!: PollUserChoiceEntity[];
 
     constructor(data?: Partial<PollUserEntity>) {
         if (data) {

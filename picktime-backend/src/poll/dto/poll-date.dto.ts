@@ -1,9 +1,9 @@
 import { PollDateEntity } from '../entity/poll-date.entity';
 
 export class PollDateDto {
-    id: number;
-    date: string;
-    period: string | null;
+    id!: number;
+    date!: string;
+    period!: string | null;
 }
 
 export class PollDateDtoConverter {

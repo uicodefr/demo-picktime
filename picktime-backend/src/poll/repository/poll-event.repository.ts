@@ -4,7 +4,7 @@ import { Injectable } from '@nestjs/common';
 
 @Injectable()
 export class PollEventRepository extends Repository<PollEventEntity> {
-    constructor(private dataSource: DataSource) {
+    constructor(readonly dataSource: DataSource) {
         super(PollEventEntity, dataSource.createEntityManager());
     }
 

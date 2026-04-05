@@ -1,9 +1,9 @@
 import { PollUserChoiceEntity } from '../entity/poll-user-choice.entity';
 
 export class PollUserChoiceDto {
-    pollDateId: number;
-    pollUserId: number;
-    choice: number;
+    pollDateId!: number;
+    pollUserId!: number;
+    choice!: number;
 }
 
 export class PollUserChoiceDtoConverter {

@@ -12,4 +12,8 @@ export class PollUserService {
         private readonly pollEventRepository: PollEventRepository,
         @InjectRepository(PollDateEntity) private readonly pollDateRepository: Repository<PollDateEntity>,
     ) {}
+
+    toto() {
+        this.logger.log('toto', this.pollEventRepository, this.pollDateRepository);
+    }
 }

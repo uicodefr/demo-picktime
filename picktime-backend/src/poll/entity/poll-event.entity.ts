@@ -15,40 +15,40 @@ import { PollDateEntity } from './poll-date.entity';
 @Entity({ name: 'poll_event' })
 export class PollEventEntity {
     @PrimaryGeneratedColumn({ name: 'id' })
-    id: number;
+    id!: number;
 
     @Column({ name: 'key', nullable: false, unique: true, length: '50' })
-    key: string;
+    key!: string;
 
     @Column({ name: 'admin_key', nullable: false, length: '30' })
-    adminKey: string;
+    adminKey!: string;
 
     @Column({ name: 'title', nullable: false, length: '100' })
-    title: string;
+    title!: string;
 
     @Column({ name: 'description', type: 'varchar', nullable: true, length: '1000' })
-    description: string | null;
+    description!: string | null;
 
     @Column({ name: 'creator_email', nullable: false, length: '100' })
-    creatorEmail: string;
+    creatorEmail!: string;
 
     @Column({ name: 'creator_name', type: 'varchar', nullable: true, length: '100' })
-    creatorName: string | null;
+    creatorName!: string | null;
 
     @VersionColumn()
-    version: number;
+    version!: number;
 
     @CreateDateColumn({ name: 'created_at' })
-    createdAt: Date;
+    createdAt!: Date;
 
     @UpdateDateColumn({ name: 'updated_at' })
-    updatedAt: Date;
+    updatedAt!: Date;
 
     @OneToMany(() => PollUserEntity, (user) => user.event, { eager: true })
-    users: PollUserEntity[];
+    users!: PollUserEntity[];
 
     @OneToMany(() => PollDateEntity, (date) => date.event, { eager: true, cascade: true })
-    pollDates: PollDateEntity[];
+    pollDates!: PollDateEntity[];
 
     constructor(data?: Partial<PollEventEntity>) {
         if (data) {

@@ -1,4 +1,4 @@
 export class EventCheckStatusDto {
-    status: boolean;
-    error: string | null;
+    status!: boolean;
+    error!: string | null;
 }

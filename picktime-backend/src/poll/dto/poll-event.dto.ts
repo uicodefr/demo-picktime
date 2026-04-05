@@ -3,18 +3,18 @@ import { PollDateDto, PollDateDtoConverter } from './poll-date.dto';
 import { PollUserDto, PollUserDtoConverter } from './poll-user.dto';
 
 export class PollEventDto {
-    key: string;
+    key!: string;
 
-    title: string;
-    description: string | null;
-    creatorEmail: string;
-    creatorName: string | null;
+    title!: string;
+    description!: string | null;
+    creatorEmail!: string;
+    creatorName!: string | null;
 
-    createdAt: Date;
-    updatedAt: Date;
+    createdAt!: Date;
+    updatedAt!: Date;
 
-    users: PollUserDto[];
-    pollDates: PollDateDto[];
+    users!: PollUserDto[];
+    pollDates!: PollDateDto[];
 }
 
 export class PollEventDtoConverter {

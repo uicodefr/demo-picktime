@@ -2,10 +2,10 @@ import { PollUserEntity } from '../entity/poll-user.entity';
 import { PollUserChoiceDto, PollUserChoiceDtoConverter } from './poll-user-choice.dto';
 
 export class PollUserDto {
-    id: number;
-    username: string;
+    id!: number;
+    username!: string;
 
-    choices: PollUserChoiceDto[];
+    choices!: PollUserChoiceDto[];
 }
 
 export class PollUserDtoConverter {
