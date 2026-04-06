@@ -1,4 +1,5 @@
 import { ParameterModel } from '@/model/global/parameter.model';
+import { commonAPIService } from '@/service/common-api.service';
 
 class GlobalService {
   // Load Only Once
@@ -9,7 +10,8 @@ class GlobalService {
       return this.parameters;
     }
 
-    const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/global/parameters');
+    const baseUrl = commonAPIService.getBaseUrl();
+    const response = await fetch(`${baseUrl}/global/parameters`);
     this.parameters = await response.json();
     return this.parameters ?? [];
   }

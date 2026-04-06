@@ -1,9 +1,10 @@
+import { PollChoice } from 'src/poll/poll-choice.enum';
 import { PollUserChoiceEntity } from '../entity/poll-user-choice.entity';
 
 export class PollUserChoiceDto {
     pollDateId!: number;
     pollUserId!: number;
-    choice!: number;
+    choice!: PollChoice;
 }
 
 export class PollUserChoiceDtoConverter {

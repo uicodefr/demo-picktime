@@ -3,7 +3,7 @@ import { GlobalStatusDto } from './dto/global-status.dto';
 import { GlobalService } from './global.service';
 import { ParameterDto } from './dto/parameter.dto';
 
-@Controller('global')
+@Controller('api/global')
 export class GlobalController {
     constructor(private readonly globalService: GlobalService) {}
 

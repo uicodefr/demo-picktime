@@ -1,24 +1,5 @@
 import { proxy } from 'valtio';
 
-export class HttpError {
-  message: string = '';
-  details: string[] = [];
-
-  constructor(data?: Partial<HttpError>) {
-    if (data) {
-      Object.assign(this, data);
-    }
-  }
-
-  toString() {
-    if (this.details?.length > 0) {
-      return `${this.message} : ${this.details.join(', ')}`;
-    } else {
-      return this.message;
-    }
-  }
-}
-
 export class UserAlert {
   id: number = 0;
   type: 'info' | 'warn' | 'error' = 'error';
@@ -33,11 +14,12 @@ export class UserAlert {
 
 export const alertStore = proxy({
   alertIdCounter: 0,
-  alerts: new Array<UserAlert>(),
+  alerts: [] as UserAlert[],
 
-  addAlert: (alert: UserAlert) => {
+  // == Actions ==
+  addAlert(alert: UserAlert) {
     alert.id = alertStore.alertIdCounter++;
-    alertStore.alerts.push(alert);
+    this.alerts.push(alert);
   },
 
   addAlertFromError(error: unknown) {
@@ -45,13 +27,13 @@ export const alertStore = proxy({
     if (error instanceof Error) {
       errorMsg = error.message;
     } else {
-      errorMsg = '' + error;
+      errorMsg = error?.toString() ?? 'error';
     }
-    alertStore.addAlert(new UserAlert({ type: 'error', message: errorMsg }));
+    this.addAlert(new UserAlert({ type: 'error', message: errorMsg }));
   },
 
-  removeAlert: (alertId: number) => {
+  removeAlert(alertId: number) {
     const removeIndex = alertStore.alerts.findIndex((e) => e.id === alertId);
-    alertStore.alerts.splice(removeIndex, 1);
+    this.alerts.splice(removeIndex, 1);
   },
 });

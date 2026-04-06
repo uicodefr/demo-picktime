@@ -20,7 +20,7 @@ const API_PREFIX = '/api';
 function proxy(request: NextRequest) {
   const requestUrl = request.url;
   const apiIndex = requestUrl.indexOf(API_PREFIX);
-  const pathname = requestUrl.substring(apiIndex + API_PREFIX.length);
+  const pathname = requestUrl.substring(apiIndex);
 
   const proxyURL = new URL(process.env.BACKEND_URL + pathname);
   const proxyRequest = new Request(proxyURL, request);

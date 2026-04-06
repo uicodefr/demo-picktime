@@ -1,5 +1,6 @@
 import { PollEventCreatedModel, PollEventSaveModel } from '@/model/poll-event/poll-event-save.model';
-import { alertStore, HttpError } from '@/store/alert.store';
+import { PollEventModel } from '@/model/poll-event/poll-event.model';
+import { commonAPIService, HttpError } from '@/service/common-api.service';
 
 class PollEventService {
   async createPollEvent(pollEvent: PollEventSaveModel): Promise<PollEventCreatedModel> {
@@ -12,7 +13,8 @@ class PollEventService {
     };
 
     try {
-      const response = await fetch(process.env.NEXT_PUBLIC_API_BASE_URL + '/polls/events', fetchOptions);
+      const baseUrl = commonAPIService.getBaseUrl();
+      const response = await fetch(baseUrl + '/polls/events', fetchOptions);
       const bodyJson = await response.json();
 
       if (response.status < 400) {
@@ -21,8 +23,25 @@ class PollEventService {
         throw new HttpError({ message: bodyJson.error, details: bodyJson.message });
       }
     } catch (error) {
-      alertStore.addAlertFromError(error);
-      throw error;
+      throw commonAPIService.handleAPIError(error);
+    }
+  }
+
+  async getPollEvent(pollEventKey: string): Promise<PollEventModel | null> {
+    try {
+      const baseUrl = commonAPIService.getBaseUrl();
+      const response = await fetch(`${baseUrl}/polls/events/${pollEventKey}`);
+      const bodyJson = await response.json();
+
+      if (response.status === 404) {
+        return null;
+      } else if (response.status < 400) {
+        return bodyJson;
+      } else {
+        throw new HttpError({ message: bodyJson.error, details: bodyJson.message });
+      }
+    } catch (error) {
+      throw commonAPIService.handleAPIError(error);
     }
   }
 }

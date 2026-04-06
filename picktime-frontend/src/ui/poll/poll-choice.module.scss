@@ -1,0 +1,73 @@
+.pollChoiceButton {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100px;
+
+  .choiceBtnDiv {
+    position: relative;
+  }
+
+  .choiceBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 36px;
+    height: 36px;
+    padding: 2px;
+    border: 1px solid var(--bulma-border);
+    border-radius: 6px;
+
+    &:global(.small) {
+      width: 30px;
+      height: 30px;
+    }
+
+    &:global(.noChoice) {
+      background-color: var(--my-color-bg-no-choice);
+    }
+    &:global(.unknowChoice) {
+      background-color: var(--my-color-bg-unknow-choice);
+    }
+    &:global(.yesIfNeededChoice) {
+      background-color: var(--my-color-bg-yesif-choice);
+    }
+    &:global(.yesChoice) {
+      background-color: var(--my-color-bg-yes-choice);
+    }
+  }
+
+  .otherChoiceDiv {
+    position: absolute;
+    top: 42px;
+    width: 100%;
+    height: 36px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: top;
+    gap: 0.6rem;
+  }
+}
+
+.pollChoiceDisplay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  &:global(.noChoice) {
+    color: var(--my-color-no-choice);
+  }
+  &:global(.unknowChoice) {
+    color: var(--my-color-unknow-choice);
+  }
+  &:global(.yesIfNeededChoice) {
+    color: var(--my-color-yesif-choice);
+  }
+  &:global(.yesChoice) {
+    color: var(--my-color-yes-choice);
+  }
+}

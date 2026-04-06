@@ -1,16 +1,18 @@
-import { PollDateSaveModel } from './poll-event-save.model';
+import { PollDateSaveModel } from '@/model/poll-event/poll-event-save.model';
 
-export class PollDateModel {
-  readonly id: number = -1;
-  date: string = '';
-  period: string = '';
+export interface PollDateModel {
+  id: number;
+  date: string;
+  period: string | null;
 }
 
-export class PollDateEditModel extends PollDateModel {
+export class PollDateEditModel implements PollDateModel {
   keyIndex: number = 0;
+  id: number = -1;
+  date: string = '';
+  period: string = '';
 
   constructor(data?: Partial<PollDateEditModel>) {
-    super();
     if (data) {
       Object.assign(this, data);
     }

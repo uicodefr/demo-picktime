@@ -1,6 +1,6 @@
 class ThemeUtil {
   detectIsThemeLight(): boolean {
-    if (typeof window === 'undefined') {
+    if (globalThis.window === undefined) {
       return true;
     }
 

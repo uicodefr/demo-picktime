@@ -57,10 +57,13 @@ export default function CreationDateList({
                   <X width={16} />
                 </span>
               </button>
-              <div className={styles.dateUnitLabel}>{formatterUtil.formatDate(pollDate.date)}</div>
-              <div>
-                <em>{pollDate.period}</em>
+              <div className={styles.dateUnitLabel}>
+                <div>{formatterUtil.formatDate(pollDate.date)}</div>
+                <div>
+                  <em>{formatterUtil.formatDateShort(pollDate.date)}</em>
+                </div>
               </div>
+              <div className={`mt-2 ${styles.datePeriodLabel}`}>{pollDate.period}</div>
             </motion.div>
           ))}
         </AnimatePresence>

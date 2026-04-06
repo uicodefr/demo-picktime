@@ -25,11 +25,13 @@ export class PollEventService {
         if (!pollEventEntity) {
             throw new NotFoundException('Poll event not found');
         }
+        this.logger.debug(`Get PollEvent ${key}`);
         return PollEventDtoConverter.mapFull(pollEventEntity);
     }
 
     async getEventCheck(key: string, adminKey: string): Promise<EventCheckStatusDto> {
         const keyData = await this.pollEventRepository.findOneOnlyKeys(key);
+        this.logger.debug(`Check PollEvent ${key}`);
 
         if (!keyData) {
             return { status: false, error: 'key not found' };
@@ -37,7 +39,6 @@ export class PollEventService {
         if (keyData.adminKey !== adminKey) {
             return { status: false, error: 'adminKey is incorrect' };
         }
-
         return { status: true, error: null };
     }
 
@@ -68,6 +69,7 @@ export class PollEventService {
             saveDatePromiseArray.push(this.pollDateRepository.save(newPollDate));
         }
         await Promise.all(saveDatePromiseArray);
+        this.logger.log(`Create PollEvent ${newPollEvent.key}`);
 
         return { key: newPollEvent.key, title: newPollEvent.title };
     }
@@ -119,6 +121,8 @@ export class PollEventService {
         pollEventEntity.pollDates.push(...pollDateToInsertArray);
 
         pollEventEntity = await this.pollEventRepository.save(pollEventEntity);
+        this.logger.log(`Update PollEvent ${pollEventEntity.key}`);
+
         return PollEventDtoConverter.mapFull(pollEventEntity);
     }
 }

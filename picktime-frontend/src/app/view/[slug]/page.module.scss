@@ -1,0 +1,52 @@
+.pollSpanTitle {
+  position: relative;
+}
+
+.pollRefreshBtn {
+  position: absolute;
+  right: -100px;
+  top: 0;
+  width: 100px;
+  height: 41px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pollTableDiv {
+}
+
+.pollTable {
+  th,
+  td {
+    --bulma-table-cell-text-align: center;
+    vertical-align: middle;
+  }
+}
+
+.pollTableResume {
+  .tdResume {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem;
+
+    &:global(.bestChoice) {
+      border-bottom: 1px solid var(--my-color-yes-choice);
+    }
+  }
+  .spanResume {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+  .mainYesCount {
+    font-weight: bold;
+  }
+  .secondaryCount {
+    font-size: 0.9rem;
+  }
+}

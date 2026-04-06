@@ -1,0 +1,13 @@
+.loaderDiv {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20%;
+
+  :global(.loaderCircle) {
+    width: 200px;
+    height: 200px;
+    border-width: 5px;
+  }
+}

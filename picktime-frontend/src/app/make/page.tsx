@@ -98,8 +98,8 @@ export default function Make() {
 
   return (
     <div className="container">
-      <h1 className={styles.makeTitle}>{editMode ? 'Poll Modification' : 'Poll Creation'}</h1>
-      <hr className={styles.hrTitle} />
+      <h1 className="title">{editMode ? 'Poll Modification' : 'Poll Creation'}</h1>
+      <hr className="hrTitle" />
 
       <GeneralPollForm submitted={submitted} editMode={editMode} onFormChange={onGeneralFormChange} />
 

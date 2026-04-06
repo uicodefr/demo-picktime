@@ -24,7 +24,7 @@ function getAlertClassName(alert: UserAlert) {
 }
 
 export default function NotificationHeader() {
-  const { alerts, removeAlert } = useSnapshot(alertStore);
+  const { alerts } = useSnapshot(alertStore);
 
   const [showNotif, setShowNotif] = useState(false);
   const [notifData, setNotifData] = useState({ content: '', className: '' });
@@ -44,7 +44,7 @@ export default function NotificationHeader() {
   }
 
   function onClickRemoveAlert(alertId: number) {
-    removeAlert(alertId);
+    alertStore.removeAlert(alertId);
   }
 
   return (

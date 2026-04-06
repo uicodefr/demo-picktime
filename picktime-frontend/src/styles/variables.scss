@@ -1,0 +1,45 @@
+// Common
+:root {
+  --my-color-no-choice: #f87171;
+  --my-color-unknow-choice: #38bdf8;
+  --my-color-yesif-choice: #fb923c;
+  --my-color-yes-choice: #4ade80;
+}
+
+// Dark
+
+html[data-theme='dark'],
+.theme-dark {
+  --my-color-bg-no-choice: #f87171;
+  --my-color-bg-unknow-choice: #38bdf8;
+  --my-color-bg-yesif-choice: #fb923c;
+  --my-color-bg-yes-choice: #4ade80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --my-color-bg-no-choice: #f87171;
+    --my-color-bg-unknow-choice: #38bdf8;
+    --my-color-bg-yesif-choice: #fb923c;
+    --my-color-bg-yes-choice: #4ade80;
+  }
+}
+
+// Light
+
+html[data-theme='light'],
+.theme-light {
+  --my-color-bg-no-choice: #fecaca;
+  --my-color-bg-unknow-choice: #bae6fd;
+  --my-color-bg-yesif-choice: #fed7aa;
+  --my-color-bg-yes-choice: #bbf7d0;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --my-color-bg-no-choice: #fecaca;
+    --my-color-bg-unknow-choice: #bae6fd;
+    --my-color-bg-yesif-choice: #fed7aa;
+    --my-color-bg-yes-choice: #bbf7d0;
+  }
+}
